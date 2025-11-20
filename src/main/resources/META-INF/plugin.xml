@@ -1,0 +1,73 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+  <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+  <id>org.qk.sql-mapper</id>
+
+  <!-- Public plugin name should be written in Title Case.
+       Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-name -->
+  <name>SQL Mapper</name>
+
+  <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+  <vendor email="qk4089@gmail.com" url="https://github.com/qk4089/idea-plugin-sql-mapper">qiankun</vendor>
+
+  <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
+       Simple HTML elements (text formatting, paragraphs, and lists) can be added inside of <![CDATA[ ]]> tag.
+       Guidelines: https://plugins.jetbrains.com/docs/marketplace/plugin-overview-page.html#plugin-description -->
+  <description><![CDATA[
+    SQL Mapper Plugin is an IntelliJ IDEA plugin designed specifically for Mapper development，inspired by MyBatisX.<br/>
+    Features:
+    <ul>
+      <li>Quickly navigate between a Mapper class and its corresponding XML file</li>
+      <li>Navigate from Mapper class fields directly to their corresponding Mapper definitions</li>
+      <li>Validate that Mapper classes and their methods have corresponding implementations in XML files</li>
+    </ul>
+
+    Usage:
+    <p>Configure the scan path prefix in <b>Settings -> Other Settings -> SQL Mapper</b> to specify the directories to scan.</p>
+]]>
+  </description>
+
+  <!-- Product and plugin compatibility requirements.
+       Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+  <depends>com.intellij.java</depends>
+  <depends>com.intellij.modules.platform</depends>
+  <depends optional="true" config-file="spring-plugin.xml">com.intellij.spring</depends>
+
+  <!-- Extension points defined by the plugin.
+       Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
+
+  <extensions defaultExtensionNs="com.intellij">
+
+    <dom.fileMetaData id="sql-mapper.MapperDescription"
+      rootTagName="mapper"
+      implementation="org.qk.plugin.sqlmapper.dom.MapperDescription"/>
+    <!-- mapper to xml -->
+    <codeInsight.lineMarkerProvider id="sql-mapper.MapperLineMarkerProvider"
+      language="JAVA"
+      order="first"
+      implementationClass="org.qk.plugin.sqlmapper.provider.MapperLineMarkerProvider"/>
+    <!-- xml to mapper -->
+    <codeInsight.lineMarkerProvider id="sql-mapper.StatementLineMarkerProvider"
+      language="XML"
+      order="first"
+      implementationClass="org.qk.plugin.sqlmapper.provider.StatementLineMarkerProvider"/>
+    <!-- field to mapper -->
+    <codeInsight.lineMarkerProvider id="sql-mapper.InjectionLineMarkerProvider"
+      language="JAVA"
+      order="first"
+      implementationClass="org.qk.plugin.sqlmapper.provider.InjectionLineMarkerProvider"/>
+    <!-- mapper inspection -->
+    <localInspection id="sql-mapper.MapperInspection"
+      language="JAVA"
+      shortName="MapperInspection"
+      displayName="SQL mapper inspection"
+      groupName="Java" enabledByDefault="true" level="ERROR"
+      implementationClass="org.qk.plugin.sqlmapper.inspection.MapperInspection"/>
+
+    <projectService id="sql-mapper.MapperConfig"
+      serviceImplementation="org.qk.plugin.sqlmapper.ui.MapperConfig"/>
+    <projectConfigurable id="sql-mapper.MapperConfigurable"
+      displayName="SQL Mapper"
+      instance="org.qk.plugin.sqlmapper.ui.MapperConfigurable"/>
+  </extensions>
+</idea-plugin>
